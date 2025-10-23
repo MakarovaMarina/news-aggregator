@@ -1,0 +1,15 @@
+{
+  "poll_interval_minutes": 5,
+  "feeds": [
+    "https://lenta.ru/rss/news",
+    "https://ria.ru/export/rss2/archive/index.xml"
+  ],
+  "db": {
+    "driver": "postgres",
+    "dsn": "postgres://postgres:17052001@localhost:5432/newsdb?sslmode=disable"
+  },
+  "server": {
+    "address": ":8080",
+    "static_dir": "web"
+  }
+}
