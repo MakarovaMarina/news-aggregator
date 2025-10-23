@@ -25,8 +25,6 @@ async function fetchNews() {
   }
 }
 
-// Первоначальная загрузка
 fetchNews();
 
-// Автообновление каждые 5 минут
 setInterval(fetchNews, 5 * 60 * 1000);

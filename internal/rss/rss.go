@@ -7,7 +7,6 @@ import (
 	"github.com/mmcdole/gofeed"
 )
 
-// Article представляет одну публикацию из RSS.
 type Article struct {
 	Title       string
 	Description string
@@ -16,8 +15,6 @@ type Article struct {
 	Source      string
 }
 
-// StartFeeds запускает обход фидов в отдельных горутинах.
-// Возвращает канал для статей и канал для ошибок.
 func StartFeeds(feeds []string, pollMinutes int) (chan Article, chan error) {
 	articles := make(chan Article)
 	errs := make(chan error)
@@ -28,7 +25,6 @@ func StartFeeds(feeds []string, pollMinutes int) (chan Article, chan error) {
 			ticker := time.NewTicker(time.Duration(pollMinutes) * time.Minute)
 			defer ticker.Stop()
 
-			// Первоначальный обход сразу
 			fetchFeed(url, fp, articles, errs)
 
 			for range ticker.C {

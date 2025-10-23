@@ -52,7 +52,6 @@ func (s *Server) getNews(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(articles)
 }
 
-// 👇 ДОБАВЬ ЭТУ ЧАСТЬ
 func (s *Server) Start(addr string) error {
 	return http.ListenAndServe(addr, s.router)
 }

@@ -7,7 +7,6 @@ import (
 	_ "github.com/lib/pq"
 )
 
-// Структура статьи
 type Article struct {
 	ID    int
 	Title string
@@ -15,25 +14,22 @@ type Article struct {
 	Date  time.Time
 }
 
-// Хранилище
 type Storage struct {
 	db *sql.DB
 }
 
-// Создание нового хранилища с возвратом ошибки
 func NewStorage(dbURL string) (*Storage, error) {
 	db, err := sql.Open("postgres", dbURL)
 	if err != nil {
 		return nil, err
 	}
-	// Проверяем подключение
+
 	if err := db.Ping(); err != nil {
 		return nil, err
 	}
 	return &Storage{db: db}, nil
 }
 
-// Сохранение статьи
 func (s *Storage) SaveArticle(a Article) error {
 	_, err := s.db.Exec(
 		"INSERT INTO articles (title, link, date) VALUES ($1, $2, $3)",
@@ -42,7 +38,6 @@ func (s *Storage) SaveArticle(a Article) error {
 	return err
 }
 
-// Получение последних N статей
 func (s *Storage) GetLatest(n int) ([]Article, error) {
 	rows, err := s.db.Query(
 		"SELECT id, title, link, date FROM articles ORDER BY date DESC LIMIT $1", n,
@@ -63,7 +58,6 @@ func (s *Storage) GetLatest(n int) ([]Article, error) {
 	return articles, nil
 }
 
-// Очистка таблицы (для тестов)
 func (s *Storage) ClearArticles() error {
 	_, err := s.db.Exec("DELETE FROM articles")
 	return err

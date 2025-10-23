@@ -8,26 +8,22 @@ import (
 	"github.com/mmcdole/gofeed"
 )
 
-// Конфигурация
 type Config struct {
 	DatabaseURL         string
 	PollIntervalMinutes int
 	Feeds               []string
 }
 
-// Структура статьи
 type Article struct {
 	Title string
 	Link  string
 	Date  time.Time
 }
 
-// Хранилище
 type Storage struct {
 	db *sql.DB
 }
 
-// Создание нового хранилища
 func NewStorage(dbURL string) (*Storage, error) {
 	db, err := sql.Open("postgres", dbURL)
 	if err != nil {
@@ -36,7 +32,6 @@ func NewStorage(dbURL string) (*Storage, error) {
 	return &Storage{db: db}, nil
 }
 
-// Сохранение статьи
 func (s *Storage) SaveArticle(a Article) error {
 	_, err := s.db.Exec(
 		"INSERT INTO articles (title, link, date) VALUES ($1, $2, $3)",
@@ -45,7 +40,6 @@ func (s *Storage) SaveArticle(a Article) error {
 	return err
 }
 
-// Получение фидов RSS
 func FetchFeed(url string) ([]Article, error) {
 	fp := gofeed.NewParser()
 	feed, err := fp.ParseURL(url)
